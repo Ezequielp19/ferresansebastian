@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { ref, onValue } from "firebase/database"
 import { database } from "@/lib/firebase"
 import { Card, CardContent } from "@/components/ui/card"
@@ -62,17 +63,19 @@ export function StoreCategories() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {categories.map((category) => (
-        <Card key={category.id} className="hover:shadow-lg transition-shadow cursor-pointer">
-          <CardContent className="p-6">
-            <div className="flex items-start gap-3">
-              <Tag className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
-              <div>
-                <h3 className="font-semibold text-lg mb-1">{category.name}</h3>
-                <p className="text-sm text-muted-foreground">{category.description}</p>
+        <Link key={category.id} href={`/category/${category.id}`}>
+          <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+            <CardContent className="p-6">
+              <div className="flex items-start gap-3">
+                <Tag className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold text-lg mb-1">{category.name}</h3>
+                  <p className="text-sm text-muted-foreground">{category.description}</p>
+                </div>
               </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </Link>
       ))}
     </div>
   )
